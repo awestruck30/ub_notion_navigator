@@ -34,14 +34,14 @@ Date filters test the **end** date of Due.
 ## Tasks automations (Tasks source database)
 | Automation | Scope view | On trigger |
 |---|---|---|
-| Recurring Tasks (Advanced) | Recurring (Source): Recur Interval ≥ 1 AND Due set | Status → Done: creates a **Done history copy** (Name, old Due, Completed = now, Project, Description "Canonical: " + link, My Day, Occurrences → original, People, Assignee, Labels, Priority, Smart List). The original gets Due := next date, Status := To Do, **My Day := unchecked**, Completed cleared. Its Work Sessions move to the copy |
+| Recurring Tasks (Advanced) | Recurring (Source): Recur Interval ≥ 1 AND Due set | Status → Done: creates a **Done history copy** (Name, old Due, Completed = now, Project, Description "Canonical: " + link, My Day, Occurrences → original, People, Assignee, Labels, Priority, Smart List). The original gets Due := Next Due (computed at completion time from Due and today), Status := To Do, **My Day := unchecked**, Completed cleared. Its Work Sessions move to the copy |
 | Recurring Tasks (Simple) | Recurring (Source) | Status → Done: Due := next date, Status := To Do, Completed cleared. No copy. **Run only one of Simple/Advanced** |
 | Set Completion Dates | Non-Recurring (Source): Recur Interval ≤ 0, OR empty, OR Due empty | Status → Done: Completed := now |
 | Clear Completion Dates | Complete | Status → To Do / Doing: Completed cleared |
 | Task Done → End Active Session | all Tasks | Status → Done: End := now on the task's open Work Session |
 | Close All Sub-Tasks; Sync Parent/Sub-Item; Change Project → Remove Parent | all Tasks | Usually paused. Check before assuming |
 
-Next Due is computed from Due **and today**. An overdue recurring task jumps to the next future date unless Enforce Schedule is ticked. Tags has "Create Ongoing Project for Areas" (usually paused). Projects and Notes have no automations.
+Next Due is computed from Due **and today**. An overdue recurring task jumps to the next future date unless Enforce Schedule is ticked. Tags has "Create Ongoing Project for Areas" (usually paused). If turned on: when a tag's Type is Area **and** its Name is edited, it adds a Projects page (Project template) named "<Tag> Ongoing", Status Ongoing, Tag = that tag. Renaming an Area tag would create another Ongoing project each time. Projects and Notes have no automations.
 
 ## Buttons
 - **Clear My Day** (My Day → Wrap Up): asks "Clear all tasks from My Day?", then sets My Day := unchecked on every task where it is checked. No Status filter.
@@ -52,6 +52,7 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 - **New Week Journal** (My Week → Reflect): Notes page with the "Week Journal: [Date]" template.
 - **New Person** (People): Person template. **Add New Book** (Books): Book Template. All quick-add buttons open the new page in side peek.
 - **New Meeting Note** (People → Meeting Notes): Notes page with the "Meeting: [Date]" template. It sets **no People and no Note Date**, so link the person and set Note Date, or the note is missing from This Week and from the person's page.
+- **New Area** (Tags → Areas): tag with the Area template (Resources/Entities pages follow the same pattern with their templates).
 - Goals and Recipes have no quick-add button.
 - Task **Start** ends your open session on any task, then starts "<task> (Session N)". **End** closes it.
 
@@ -76,7 +77,8 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 ## Sync gotchas
 1. "Today" means three things: Due ≤ today (homepage), Due = today (Plan), My Day = true (Execute). A planner's "today" is My Day = true.
 2. Done does not leave My Day until Clear My Day runs.
-3. Recurring Done → original resets, and (Advanced) a new Done copy appears. Do not write old values back. Do not import the copy.
+3. Recurring Done → original resets, and (Advanced) a new Done copy appears. Do not write old values back. Do not import the copy. Identify copies by Description starting "Canonical:" plus Occurrences → original (a copy can still carry a Recur Interval). Copies keep the task name at completion time.
+   An overdue recurring task completed late skips missed dates: the next Due is computed from today (confirmed in live data).
 4. Never write Completed.
 5. Snooze never expires.
 6. Planned / On Hold projects hide their tasks from Active Projects views.
