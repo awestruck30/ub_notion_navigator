@@ -51,7 +51,8 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 - **New Tag** (Tags page): blank tag, no template, so Type = Resource with an empty body.
 - **New Week Journal** (My Week → Reflect): Notes page with the "Week Journal: [Date]" template.
 - **New Person** (People): Person template. **Add New Book** (Books): Book Template. All quick-add buttons open the new page in side peek.
-- Goals has no quick-add button.
+- **New Meeting Note** (People → Meeting Notes): Notes page with the "Meeting: [Date]" template. It sets **no People and no Note Date**, so link the person and set Note Date, or the note is missing from This Week and from the person's page.
+- Goals and Recipes have no quick-add button.
 - Task **Start** ends your open session on any task, then starts "<task> (Session N)". **End** closes it.
 
 ## Cause → effect (most used)
