@@ -46,7 +46,7 @@ Name (title); Status (status: Planned default, On Hold, Doing, Ongoing, Done); T
 Name; Type (select: Journal, Meeting, Web Clip, Lecture, Reference, Book, Idea, Plan, Recipe, Voice Note, Daily); Tag (relation, multi); Project (relation, multi); People; Tasks; Books; Note Date (date, set it on Journal and Meeting); Review Date; Favorite, Archived (checkbox); URL (url). Templates: Journal: [Date], Week Journal: [Date], Meeting: [Date], Note with Tasks.
 
 ## Tags (the PARA layer)
-Name; Type (status: Area, Resource default, Entity); Parent Tag / Sub-Tags; Notes, Projects, Goals, People, Pulls (relations); Favorite, Archived. Templates: Area, Resource, Entity. Setting Type does not apply the template.
+Name; Type (status: Area, Resource default, Entity); Parent Tag / Sub-Tags; Notes, Projects, Goals, People, Pulls (relations); Favorite, Archived. Templates: Area, Resource, Entity. **Applying a template sets Type** (Area template → Type Area), but **setting Type never applies the template**: a tag made through the API with Type = Area has an empty body until the Area template is applied. The Area template body holds Projects & Tasks, Notes, Web Clips, Goals and People views.
 
 ## Goals and Milestones
 Goals: Status (status: Dream default, Active, Achieved); Tag; Projects; Milestones; Goal Set, Target Deadline, Achieved (dates, manual); Archived. Milestones: Goal, Target Deadline, Date Completed (filled = done).

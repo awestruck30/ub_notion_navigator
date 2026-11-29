@@ -51,7 +51,8 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 - **New Tag** (Tags page): blank tag, no template, so Type = Resource with an empty body.
 - **New Week Journal** (My Week → Reflect): Notes page with the "Week Journal: [Date]" template.
 - **New Person** (People): Person template. **Add New Book** (Books): Book Template. All quick-add buttons open the new page in side peek.
-- **New Meeting Note** (People → Meeting Notes): Notes page with the "Meeting: [Date]" template. It sets **no People and no Note Date**, so link the person and set Note Date, or the note is missing from This Week and from the person's page.
+- **New Meeting Note** (People → Meeting Notes): Notes page with the "Meeting: [Date]" template (Type = Meeting; title and Note Date become today's date at creation). It sets **no People**, so link the person or the note is missing from that person's page.
+- **Meeting/Journal/Week Journal templates** set Type and fill today's date into the title and Note Date when created in Notion. Through the API that placeholder is not applied: an API writer must set Name, Type and `date:Note Date:start` itself. Their embedded "Tasks Views" are the generic task manager, **not** filtered to the note, so action items need the Notes relation set explicitly.
 - **New Area** (Tags → Areas): tag with the Area template (Resources/Entities pages follow the same pattern with their templates).
 - Goals and Recipes have no quick-add button.
 - Task **Start** ends your open session on any task, then starts "<task> (Session N)". **End** closes it.
