@@ -84,5 +84,8 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 5. Snooze never expires.
 6. Planned / On Hold projects hide their tasks from Active Projects views.
 7. A task's Area = its Project's Tag. Loose area tasks need an "<Area> Ongoing" project.
+10. **Never rename** Status, Recur Unit or Days options: the hidden Localization Key formula maps them by name, and Next Due / Smart List logic breaks silently unless it is updated in the same change (docs).
+11. Smart List (Formula) priority: Calendar (has Due) > Do Next / Delegated > Snoozed > Someday > Inbox. A dated task is always "Calendar", whatever its Smart List says.
+12. Capture tools must target the Notes/Tasks **database**, not the dashboard page with the same name; saving to the page appends a sub-page instead of creating an entry.
 8. UB's own inbox views include Shopping List tasks. When reporting an inbox, list them on a separate "Shopping" line instead of mixing them into the count, and do not propose filing them.
 9. "Completed today" = Done tasks with Completed = today. A recurring task's completion lives on its history copy (the original is reset and has no Completed). Report the copy once, by name.
