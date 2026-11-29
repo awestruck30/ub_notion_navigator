@@ -1,0 +1,84 @@
+# UB 3.0 behavior rules ("if you do X, Y happens")
+
+Confirmed on a stock UB 3.0 copy (Marketplace release 2026-02-11) on 2026-11-29: view filters read through the Notion connector, automations and buttons read in the Notion app. Automation **on/off states vary by install**, so check the Tasks ⚡ panel of the live workspace (or `context/workspace.md`) before relying on them.
+
+UB has no hidden "move" logic. Every effect is one of:
+1. a linked-view filter that re-evaluates;
+2. auto-fill when you create an item inside a filtered view, plus the view's default template;
+3. a formula or rollup;
+4. a database automation or a button.
+
+View filters exist only in the UI. An API reader must re-apply them.
+
+## Key view rules
+| Name | Rule |
+|---|---|
+| Task Inbox (Tasks page, homepage, Quick Capture, My Day Plan) | not Done AND Project empty AND Smart List empty AND Snooze empty (Due is ignored) |
+| GTD Task Intake (Process page) | not Done AND Due empty AND Smart List empty AND Snooze empty (Project is ignored) |
+| Homepage Today / Tasks → Today | not Done AND Due ≤ today (includes overdue) |
+| My Day → Plan → Today / Overdue | Due = today / Due < today |
+| My Day → Execute | My Day = true only. No Status filter, so Done tasks stay until Clear My Day |
+| Wrap Up → Review Calendar / Plan Tomorrow | not Done AND My Day = false / not Done, Edited desc |
+| Next 7 Days / Next Month | not Done AND Due ≤ 1 week / 1 month from now (no lower bound) |
+| Do Next / Delegated / Someday (Process) | Smart List = value AND Due empty (Someday also needs Snooze empty) |
+| Snoozed | Snooze set AND Due empty. Never expires by itself |
+| Recurring Tasks page | Recur Interval ≥ 1, no Status filter |
+| Notes Inbox (homepage) | not Archived AND Tag, Project, People empty AND (Type empty OR Type not Daily/Book/Recipe/Journal/Meeting). Through the API, the "Type empty" branch must be explicit |
+| Note Intake (Process) | as Notes Inbox, plus no Web Clip type AND (URL empty OR Type = Voice Note) |
+| Clip Inbox | not Archived AND no Tag/Project/People AND (URL set OR Type = Web Clip) AND Type ≠ Voice Note. An unfiled clip shows in **both** the homepage Notes Inbox (which ignores URL) and Clip Inbox; report it once, labelled as a clip |
+| Projects Active | Status in Doing or Ongoing, not Archived |
+| Archive page | Archived = true (Notes, Projects, Tags, Goals). Tasks have no Archived flag |
+
+Date filters test the **end** date of Due.
+
+## Tasks automations (Tasks source database)
+| Automation | Scope view | On trigger |
+|---|---|---|
+| Recurring Tasks (Advanced) | Recurring (Source): Recur Interval ≥ 1 AND Due set | Status → Done: creates a **Done history copy** (Name, old Due, Completed = now, Project, Description "Canonical: " + link, My Day, Occurrences → original, People, Assignee, Labels, Priority, Smart List). The original gets Due := next date, Status := To Do, **My Day := unchecked**, Completed cleared. Its Work Sessions move to the copy |
+| Recurring Tasks (Simple) | Recurring (Source) | Status → Done: Due := next date, Status := To Do, Completed cleared. No copy. **Run only one of Simple/Advanced** |
+| Set Completion Dates | Non-Recurring (Source): Recur Interval ≤ 0, OR empty, OR Due empty | Status → Done: Completed := now |
+| Clear Completion Dates | Complete | Status → To Do / Doing: Completed cleared |
+| Task Done → End Active Session | all Tasks | Status → Done: End := now on the task's open Work Session |
+| Close All Sub-Tasks; Sync Parent/Sub-Item; Change Project → Remove Parent | all Tasks | Usually paused. Check before assuming |
+
+Next Due is computed from Due **and today**. An overdue recurring task jumps to the next future date unless Enforce Schedule is ticked. Tags has "Create Ongoing Project for Areas" (usually paused). Projects and Notes have no automations.
+
+## Buttons
+- **Clear My Day** (My Day → Wrap Up): asks "Clear all tasks from My Day?", then sets My Day := unchecked on every task where it is checked. No Status filter.
+- **New Task**: blank task (Name only) in side peek, so it lands in both task inboxes.
+- **New Note**: blank note in side peek, so it lands in the note inboxes.
+- **New Project**: Project template, Status defaults to Planned.
+- **New Tag** (Tags page): blank tag, no template, so Type = Resource with an empty body.
+- **New Week Journal** (My Week → Reflect): Notes page with the "Week Journal: [Date]" template.
+- **New Person** (People): Person template. **Add New Book** (Books): Book Template. All quick-add buttons open the new page in side peek.
+- Goals has no quick-add button.
+- Task **Start** ends your open session on any task, then starts "<task> (Session N)". **End** closes it.
+
+## Cause → effect (most used)
+| Do | Effect |
+|---|---|
+| Set Project | Leaves Task Inbox, stays in GTD Intake while Due/Smart List/Snooze are empty. If the project is Doing/Ongoing, the task joins Active Projects views |
+| Set Due | Leaves GTD Intake, stays in Task Inbox if no Project. Smart List (Formula) = Calendar, which overrides other GTD lists |
+| Tick My Day | Shows in Execute at once. Due unchanged |
+| Mark Done (non-recurring) | Completed set; leaves all not-Done views; stays in Execute until Clear My Day; open session ends |
+| Mark Done (recurring, Advanced on) | New Done copy appears; original back to To Do with the next Due and My Day unchecked |
+| Project Planned → Doing | All its open tasks appear in Active Projects views |
+| Archive a project | Its tasks are not archived and still show in date views |
+| Note: set Tag/Project/People | Leaves every note inbox |
+| Note: Type Journal/Meeting | Never in note inboxes. Meeting views use Note Date (no Note Date means it is missing from This Week) |
+| Tag Type = Area | Shows on the Areas page. No Ongoing project is created unless that Tags automation is on |
+| Create a task inside a view | Filtered properties auto-fill (Project page → Project; Someday page → Smart List = Someday; Recurring page → Recur Interval = 1; Shopping → Shopping List). An API writer must set these itself |
+| Shopping List = true | It is a task. With no Project/Due/Smart List it also sits in both inboxes |
+| Use the "Recurring Task w/ History" template | Sets Recur Interval = 1 but no Due. It is not recurring (no automation, no Next Due) until Due is set. Its page lists past history copies |
+| Add a task on a project page | Project auto-fills. The project's task view also shows sub-tasks whose parent is in the project |
+
+## Sync gotchas
+1. "Today" means three things: Due ≤ today (homepage), Due = today (Plan), My Day = true (Execute). A planner's "today" is My Day = true.
+2. Done does not leave My Day until Clear My Day runs.
+3. Recurring Done → original resets, and (Advanced) a new Done copy appears. Do not write old values back. Do not import the copy.
+4. Never write Completed.
+5. Snooze never expires.
+6. Planned / On Hold projects hide their tasks from Active Projects views.
+7. A task's Area = its Project's Tag. Loose area tasks need an "<Area> Ongoing" project.
+8. UB's own inbox views include Shopping List tasks. When reporting an inbox, list them on a separate "Shopping" line instead of mixing them into the count, and do not propose filing them.
+9. "Completed today" = Done tasks with Completed = today. A recurring task's completion lives on its history copy (the original is reset and has no Completed). Report the copy once, by name.
