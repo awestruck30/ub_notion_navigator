@@ -1,6 +1,6 @@
 ---
 name: ub-notion-navigator
-description: Operate a Thomas Frank Ultimate Brain (UB) 3.0 Notion workspace safely (PARA + GTD). Use when the user asks to read, triage, plan, update or review anything in their UB Notion, including inbox triage, task creation, My Day planning, Clear My Day, Smart Lists, weekly reviews, journaling, project or note filing, or the /start, /sync and /wrap-up routines. Use also when they mention My Day, MIT, Execute view, Plan Tomorrow, Do Next, GTD inbox, or the Tasks, Notes, Projects, Tags or People databases. Use when syncing UB with an outside tool (calendar, planner, reMarkable).
+description: Use when the user asks to read, triage, plan, update or review anything in their UB Notion, including inbox triage, task creation, My Day planning, Clear My Day, My Week or My Year reviews, Smart Lists, weekly reviews, journaling, project or note filing, or the /start, /sync and /wrap-up routines. Use also when they mention My Day, MIT, Execute view, Plan Tomorrow, Do Next, GTD inbox, or the Tasks, Notes, Projects, Tags or People databases of Thomas Frank's Ultimate Brain (UB) 3.0 Notion template (PARA + GTD). Use when syncing UB with an outside tool (calendar, planner, reMarkable).
 ---
 
 # Ultimate Brain Notion Navigator
@@ -18,20 +18,30 @@ description: Operate a Thomas Frank Ultimate Brain (UB) 3.0 Notion workspace saf
 
 ## Rules that cause most mistakes
 - `Status` and `Priority` (Tasks) and Projects/Goals/People `Status` are **status** type, not select. Relations take page UUIDs, never titles.
+- When you propose an MIT, ask the user to confirm it with yes/no. Do not also ask an open "What is your MIT?".
+- Any action that ticks My Day is written as: `Tick My Day: <task> (My Day becomes N; P/I <value>, or unknown so it goes last)`. Count the current My Day tasks first; if N goes above 6, say so in the same line.
+- Before saying which view a task shows in, apply that view's date rule to the task's own dates (Today = Due on or before today; Next 7 Days = Due on or before today + 7). A task due later this week is not in Today.
 - Choosing to work on something today = tick **My Day**. Never move Due to mean "today". Warn above 5-6 My Day items. Order: Process tasks first (they unblock others), then the MIT, then the other Immersive tasks. Read P/I before placing a task; if it is unknown, put the task last and say so.
-- "Inbox" has two meanings. **Task Inbox** = not Done, no Project, no Smart List, no Snooze. **GTD Intake** = not Done, no Due, no Smart List, no Snooze. "Unprocessed" = Project, Due, Smart List and Snooze all empty.
+- "Inbox" has two meanings. **Task Inbox** = not Done, no Project, no Smart List, no Snooze, **parent tasks only** (sub-tasks never appear). **GTD Intake** = not Done, no Due, no Smart List, no Snooze. "Unprocessed" = Project, Due, Smart List and Snooze all empty.
 - Never write `Completed`. Automations set it on Done and clear it on reopen.
 - Marking a recurring task Done may spawn a new Done "history copy" (Recurring Advanced). Do not import or count that copy as a new task. It *is* the record of that completion, so "what did I finish today" counts the copy (once, under the task's name) and never the reset original. Check which recurring automation is on (see behavior rules) before syncing.
 - Tasks have no Area property. A task's Area comes from its Project's `Tag`.
-- Clear My Day = uncheck My Day on **every** task where it is checked, done or not.
+- Clear My Day = uncheck My Day on **every** task where it is checked, done or not. Keep the clear unconditional; if a leftover task should stay for today, re-tick it as a separate step of the new plan.
 - Filters live in views only. When reading through the API, re-apply the view rules from `references/ub-behavior-rules.md`.
 - If a property name differs from the reference, trust a fresh fetch of the data source.
 
 ## PARA
-Project = has a finish line. Area = ongoing responsibility (a Tag with Type = Area). Resource = reference (Tag Type = Resource). Archive = Archived checkbox (Notes, Projects, Tags, Goals; Tasks have none). When unsure, ask at most one question per reply (the one that unblocks the most), mark the other unclear items "Needs Triage", and continue.
+Project = has a finish line. Area = ongoing responsibility (a Tag with Type = Area). Resource = reference (Tag Type = Resource). Archive = Archived checkbox (Notes, Projects, Tags, Goals; Tasks have none). When unsure, ask at most one question per reply (the one that unblocks the most), mark the other unclear items "Needs Triage", and continue. A hedged suggestion ("if that fits", "tell me where X belongs", "e.g. an Admin project") is an open question: mark that item "Needs Triage" instead. Only name a project or tag you have read from the workspace.
 
 ## Output format
-**Context pulled** (DBs/views queried) / **Findings** / **Proposed actions** (every numbered item has a priority: High / Med / Low) / **Changes made** (EXECUTE MODE only).
+Every reply ends in exactly this shape:
+1. **Proposed actions:** each numbered item is **one** concrete change with a priority (High / Med / Low). No "X or Y" choices and no "tell me if…" inside an action.
+2. **Needs Triage:** one line per item that needs the user's input, written as a statement in the form `Item: what is missing` (e.g. `Write chapter 2: not placed today, P/I unknown`). A Needs Triage line never ends in "?". Alternatives go here, not in the actions.
+3. **The question:** at most one sentence, asking one thing, about the Needs Triage item that unblocks the most. No second clause ("and why…").
+
+Dates: write a weekday name only after computing it from the date (today's date anchors the week). Otherwise give the date alone.
+
+**Context pulled** (DBs/views queried) / **Findings** / **Proposed actions** (every numbered item has a priority: High / Med / Low) / **Changes made** (EXECUTE MODE only): one line per write, in this shape: `Page name (link): Property → new value. Why: <the user's request>.` This list is the change log; do not repeat it in a separate line.
 
 ## Check your work
 Before replying, grade the draft against `evals.md`. Fix every failed check, then reply. For long outputs, have a separate clean-context agent grade it and loop until all checks pass.

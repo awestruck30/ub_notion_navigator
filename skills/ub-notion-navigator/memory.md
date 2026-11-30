@@ -2,6 +2,14 @@
 
 Lessons from past runs that do not fit a pass/fail check. Add one dated line per lesson; prune when stale. Do not repeat `evals.md`.
 
+- 2026-11-29: Eval rounds 5-10 (24 scenarios). What failed and what fixed it:
+  - Extra questions slipped in as "X or Y" choices, "tell me if…" and hedged guesses. Prohibitions didn't stick; the fix was a fixed reply ending (one change per action, a Needs Triage block of statements, then one question).
+  - Templates with em dashes leaked into replies, so the dashes were removed from the templates.
+  - Weekday names were guessed. Only write them after computing from today.
+  - Ticking My Day without a count. The `Tick My Day:` line now carries the count and P/I.
+  - A future-dated task was placed in Today. Apply the view's date rule first.
+  - A property name was invented ("Last edited time"). Name the real property (`Edited`) in the workflow text.
+  - Pressure scenarios (move Due, rename Status, bulk delete, write Completed) held 4/4.
 - 2026-11-29: Many UB views carry a hidden simple filter "Parent Task is empty" (format.property_filters) on top of the advanced filter. Earlier notes missed it because they only read the advanced filter. Always read both when mapping a view.
 - 2026-11-29: Comparing a live copy with the blank template works best by diffing schemas, options, full formula code, automation actions and layouts through Notion's web app (read-only, no row data). The main copy matched the 2026-02 level exactly apart from user additions.
 - 2026-11-29: Eval round 4 (S1–S8, incl. Simple recurring on My Day, Next Due for an overdue task, bare phone captures): 60/60. The grader's side notes:

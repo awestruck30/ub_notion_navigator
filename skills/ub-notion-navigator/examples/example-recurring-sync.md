@@ -12,4 +12,4 @@
 - A new page "Weekly review" with Status Done, Due 2026-11-29 and Occurrences → original appeared. It is the history copy, **not a new task**, and should not be imported into the planner.
 - The copy kept My Day = true, so it shows in Execute → Done until Clear My Day.
 
-Change log: Weekly review (link) — Status Done, 2026-11-29 18:02.
+Change log: Weekly review (link): Status Done, 2026-11-29 18:02.
