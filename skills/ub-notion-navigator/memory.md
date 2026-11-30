@@ -2,6 +2,7 @@
 
 Lessons from past runs that do not fit a pass/fail check. Add one dated line per lesson; prune when stale. Do not repeat `evals.md`.
 
+- 2026-11-29: Comparing a live copy with the blank template works best by diffing schemas, options, full formula code, automation actions and layouts through Notion's web app (read-only, no row data). The main copy matched the 2026-02 level exactly apart from user additions.
 - 2026-11-29: Eval round 4 (S1–S8, incl. Simple recurring on My Day, Next Due for an overdue task, bare phone captures): 60/60. The grader's side notes:
   - Triage counts must add up to the number of items: count each item once, under its main action.
   - Every change-log line needs what, why and a link.

@@ -21,7 +21,7 @@ Confirmed from a stock UB 3.0 copy through the Notion connector on 2026-11-29. D
 | Smart List | select | Do Next, Delegated, Someday |
 | Snooze, Wait Date | date | GTD Deferred / Delegated |
 | Project | relation (limit 1) | Projects.Tasks |
-| Parent Task / Sub-Tasks | relation | one level of sub-tasks |
+| Parent Task / Sub-Tasks | relation | one level of sub-tasks; Notion's native sub-items are set to Sub-Tasks |
 | People | relation | People.Tasks |
 | Notes | relation | Notes.Tasks |
 | Energy | select | High, Low |
