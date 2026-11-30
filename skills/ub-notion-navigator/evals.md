@@ -10,7 +10,7 @@ Grade the draft reply (and any planned API calls) against each check. Each is PA
 
 ## Correctness
 3. **Right API types.** Status and Priority (and other status-type fields) use status syntax, not select. Relations use UUIDs or page URLs, never titles.
-4. **Right inbox.** "Inbox" is Task Inbox (no Project/Smart List/Snooze) or GTD Intake (no Due/Smart List/Snooze), named explicitly. Notes inbox = no Tag/Project/People with the excluded Types. Never "no Type" or "no Area".
+4. **Right inbox.** "Inbox" is Task Inbox (no Project/Smart List/Snooze, parent tasks only) or GTD Intake (no Due/Smart List/Snooze), named explicitly. Notes inbox = no Tag/Project/People with the excluded Types. Never "no Type" or "no Area".
 5. **My Day, not Due.** "Do it today" is a My Day tick. Due dates are not changed to mean today. Clear My Day unchecks every My Day task, done or not.
 6. **Automations accounted for.** Marking a recurring task Done expects the reset, and the history copy if Advanced is on. The copy is never treated as a new task. No step relies on an automation the workspace has paused, and none turns on both recurring automations. Under Simple, a completed recurring task is expected to stay on My Day (with its new Due) until Clear My Day.
 7. **No invented structure.** No Area property on Tasks, no made-up property names, options or IDs. Unknown facts are asked or fetched.

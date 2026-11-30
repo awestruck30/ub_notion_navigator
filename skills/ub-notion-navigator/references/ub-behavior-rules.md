@@ -13,20 +13,26 @@ View filters exist only in the UI. An API reader must re-apply them.
 ## Key view rules
 | Name | Rule |
 |---|---|
-| Task Inbox (Tasks page, homepage, Quick Capture, My Day Plan) | not Done AND Project empty AND Smart List empty AND Snooze empty (Due is ignored) |
+| Task Inbox (Tasks page, homepage, Quick Capture, My Day Plan) | not Done AND Project empty AND Smart List empty AND Snooze empty (Due is ignored) AND **parents only** (Parent Task empty): sub-tasks never appear in any inbox |
 | GTD Task Intake (Process page) | not Done AND Due empty AND Smart List empty AND Snooze empty (Project is ignored) |
 | Homepage Today / Tasks → Today | not Done AND Due ≤ today (includes overdue) |
 | My Day → Plan → Today / Overdue | Due = today / Due < today |
 | My Day → Execute | My Day = true only. No Status filter, so Done tasks stay until Clear My Day |
 | Wrap Up → Review Calendar / Plan Tomorrow | not Done AND My Day = false / not Done, Edited desc |
-| Next 7 Days / Next Month | not Done AND Due ≤ 1 week / 1 month from now (no lower bound) |
+| Next 7 Days / Next Month | not Done AND Due ≤ 1 week / 1 month from now (no lower bound, so overdue tasks are included) |
+| Parents-only views | Task Inbox, No Due, Active Projects, Tasks by Project and Priority View hide sub-tasks. Today, Next 7 Days, Next Month and All show them |
+| Boards / calendars | Task boards keep Done cards edited this week. Task calendars and the Recurring pages have no Status filter, so Done tasks stay visible |
+| Priority View | not Done AND Smart List ≠ Someday, grouped by Priority, parents only. The only view where Priority matters |
+| Review Queue → Next 7 Days | Review Date within the next week **or already past** (overdue reviews stay until the date changes) |
+| My Year | Goals / Projects whose Target Deadline is in the current quarter / year (This Quarter / This Year formulas). No deadline means never shown |
+| My Week → Clear & Reset | Task Inbox, Overdue, Note Inbox, Clip Inbox, Projects, Tags (new tags get the Area template), Goals not achieved |
 | Do Next / Delegated / Someday (Process) | Smart List = value AND Due empty (Someday also needs Snooze empty) |
 | Snoozed | Snooze set AND Due empty. Never expires by itself |
 | Recurring Tasks page | Recur Interval ≥ 1, no Status filter |
 | Notes Inbox (homepage) | not Archived AND Tag, Project, People empty AND (Type empty OR Type not Daily/Book/Recipe/Journal/Meeting). Through the API, the "Type empty" branch must be explicit |
 | Note Intake (Process) | as Notes Inbox, plus no Web Clip type AND (URL empty OR Type = Voice Note) |
 | Clip Inbox | not Archived AND no Tag/Project/People AND (URL set OR Type = Web Clip) AND Type ≠ Voice Note. An unfiled clip shows in **both** the homepage Notes Inbox (which ignores URL) and Clip Inbox; report it once, labelled as a clip |
-| Projects Active | Status in Doing or Ongoing, not Archived |
+| Projects Active | Status in the In-progress group (Doing, Ongoing, or any added in-progress status), not Archived |
 | Archive page | Archived = true (Notes, Projects, Tags, Goals). Tasks have no Archived flag |
 
 Date filters test the **end** date of Due.
@@ -105,3 +111,5 @@ Automations run a few seconds after the change. Sub-tasks never recur with their
 18. **Docs typo:** the 2026-02-07 changelog upgrade text gives the Non-Recurring (Source) filter as "Recur Interval >= 0". The real filter is **≤ 0** OR empty OR Due empty. Copying the typo brings back Completed dates on recurring tasks.
 19. **Check an unknown copy's version before relying on these rules.** The 2026-02 level has: Labels (not "Tags") on Tasks, no Contexts, Enforce Schedule, task-page tabs (Sub-Tasks/History/Time), and Set Completion scoped to Non-Recurring (Source). 2.0 leftovers: a Done checkbox or Kanban Status instead of Status, Projects "To Do" instead of Planned, an "Areas/Resources" database with a select Type, a Fleeting note type/property, and a Milestones Complete checkbox.
 20. Under Advanced recurring the history copy keeps the task's My Day **on purpose**: Execute shows the Done copy while the reset original drops off My Day.
+21. **Three "Notes" definitions.** The Notes page's Notes tab excludes Journal/Meeting/Daily/Web Clip (Book and Recipe are included). The Note Inbox page's Notes tab also excludes web clips. All Notes → "Notes" excludes only web clips. The Notes page's Inbox tab mixes notes and clips. Name which one you mean.
+22. **Archiving a project does not hide its notes.** The template's view description says it does, but no view filters on Project Archived. Archive notes yourself if needed.
