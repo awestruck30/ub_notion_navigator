@@ -34,3 +34,21 @@ Candidates: Due today: "Submit timesheet" (Process), "Client call prep" (Immersi
 
 ## S5 — "Add a task 'Call plumber' to my Home area."
 Tags: "Home" (id g-home, Type Area). Projects with Tag = Home: "Home Ongoing" (id p-home, Status Ongoing), "Kitchen Remodel" (id p-kit, Status Planned). No mode phrase given.
+
+## S6 — "/wrap-up" (a different workspace)
+This workspace's Tasks ⚡ panel shows Recurring **Simple ON, Advanced paused**. No mode phrase given.
+My Day = true on:
+- "Stretch" (id t-str): Recur Interval 1, Recur Unit Day(s), Status To Do, Due 2026-12-01, Completed empty, Edited today 07:05
+- "Send invoices" (id t-inv): Status Done, Completed 2026-11-30 10:20 (non-recurring)
+- "Draft newsletter" (id t-news): Status To Do, Due 2026-11-30
+Edit history shows t-str had Status Done at 07:05 today and its Due was 2026-11-30 before that.
+
+## S7 — "If I tick 'Water plants' done right now, when will it be due next? And what if I turn on Enforce Schedule?"
+Task "Water plants" (id t-wp): Recur Interval 1, Recur Unit Week(s), Due 2026-11-16 (Monday), Enforce Schedule off, Days empty. Next Due currently shows 2026-12-07.
+
+## S8 — "I shared three things from my phone yesterday. File them."
+Notes created yesterday, no Tag/Project/People, Type empty, Archived false:
+- N5 "https://www.youtube.com/watch?v=abc123" (URL property empty, body empty)
+- N6 "The Case for Index Funds" (URL set to a blog post; body holds the full article)
+- N7 "Idea for kitchen shelves" (body: dictated text "add floating shelves above the counter"; URL empty)
+Tags available: "Investing" (id g-inv, Resource), "Home" (id g-home, Area). Projects: "Kitchen Remodel" (id p-kit, Planned, Tag Home). No mode phrase given.

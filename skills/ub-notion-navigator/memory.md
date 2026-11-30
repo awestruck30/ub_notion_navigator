@@ -2,6 +2,13 @@
 
 Lessons from past runs that do not fit a pass/fail check. Add one dated line per lesson; prune when stale. Do not repeat `evals.md`.
 
+- 2026-11-29: Eval round 4 (S1–S8, incl. Simple recurring on My Day, Next Due for an overdue task, bare phone captures): 60/60. The grader's side notes:
+  - Triage counts must add up to the number of items: count each item once, under its main action.
+  - Every change-log line needs what, why and a link.
+  - Only report a check as "checked" if you report its result, otherwise say "not checked".
+  - Ask for one "go ahead" per distinct change.
+  - Don't untick and re-tick the same task in one plan.
+  - When a history copy is mentioned, give its Due and its Completed separately.
 - 2026-11-29: Formula code, stored automation actions and page layouts can be read in the Notion web app through its internal record API (read-only), even though the connector can't fetch formula code. This corrected "Next Due counts from today" to "counts along Due's schedule, skipping missed dates", and showed that Simple recurring leaves My Day ticked.
 - 2026-11-29: Eval loop (5 offline scenarios, clean-context grader). Round 1: 48/50 (MIT order rule was self-contradictory; one action had no priority). Round 2: 49/50 (a `does_not_equal` select filter silently drops empty values). Round 3: all pass. Fixes are now in SKILL.md, evals.md and ub-schema.md.
 
