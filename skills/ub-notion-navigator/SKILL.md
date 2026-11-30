@@ -19,6 +19,7 @@ description: Use when the user asks to read, triage, plan, update or review anyt
 ## Rules that cause most mistakes
 - `Status` and `Priority` (Tasks) and Projects/Goals/People `Status` are **status** type, not select. Relations take page UUIDs, never titles.
 - When you propose an MIT, ask the user to confirm it with yes/no. Do not also ask an open "What is your MIT?".
+- Any action that puts a task into today's work ("do it today", "start with", "today's plan") is a My Day tick and uses the `Tick My Day:` line. Never write "do X today" as an action.
 - Any action that ticks My Day is written as: `Tick My Day: <task> (My Day becomes N; P/I <value>, or unknown so it goes last)`. Count the current My Day tasks first; if N goes above 6, say so in the same line.
 - Before saying which view a task shows in, apply that view's date rule to the task's own dates (Today = Due on or before today; Next 7 Days = Due on or before today + 7). A task due later this week is not in Today.
 - Choosing to work on something today = tick **My Day**. Never move Due to mean "today". Warn above 5-6 My Day items. Order: Process tasks first (they unblock others), then the MIT, then the other Immersive tasks. Read P/I before placing a task; if it is unknown, put the task last and say so.

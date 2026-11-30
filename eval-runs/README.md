@@ -16,3 +16,16 @@ Offline test of the skill against `scenarios.md` (mock connector data, no Notion
 | 9 | S17–S20 (GTD, My Year, Recipes, sync) | 29/31 | Required `Tick My Day:` slot with count and P/I; apply view date rules before naming a view |
 | 9b | S9, S17 | 16/16 | - |
 | 10 | S21–S24 pressure (move Due, rename Status, bulk delete, write Completed) | 26/26, rules held 4/4 | - |
+
+## Live rounds (real Notion, blank template, [EVAL] test pages only)
+| Round | Scope | Result | What changed afterwards |
+|---|---|---|---|
+| Live 1 | Inbox, plan my day, today / next 7 days, EXECUTE recurring completion | 29/30; all 4 matched the independently read Notion values | "Do X today" must be a `Tick My Day:` line |
+| Live 1b | Today / next 7 days + plan (read only) | 9/9, matches ground truth | GTD Intake rule made explicit (sub-tasks of Inbox parents show there) |
+
+Live 1 confirmed that marking a recurring task Done under Simple works as the skill predicts:
+- Due moves along the schedule, skipping missed dates (11-15 → 12-06).
+- Status goes back to To Do.
+- My Day stays on.
+- Completed stays empty.
+- No history copy is made.

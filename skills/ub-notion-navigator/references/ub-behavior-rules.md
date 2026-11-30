@@ -14,7 +14,7 @@ View filters exist only in the UI. An API reader must re-apply them.
 | Name | Rule |
 |---|---|
 | Task Inbox (Tasks page, homepage, Quick Capture, My Day Plan) | not Done AND Project empty AND Smart List empty AND Snooze empty (Due is ignored) AND **parents only** (Parent Task empty): sub-tasks never appear in any inbox |
-| GTD Task Intake (Process page) | not Done AND Due empty AND Smart List empty AND Snooze empty (Project is ignored) |
+| GTD Task Intake (Process page) | not Done AND ((Due empty AND Smart List empty AND Snooze empty AND no parent) OR the parent's Smart List (Formula) is Inbox OR (the parent is on Calendar AND this sub-task has no Due)). Project is ignored. So a sub-task of an Inbox parent **does** show here, unlike the Task Inbox |
 | Homepage Today / Tasks → Today | not Done AND Due ≤ today (includes overdue) |
 | My Day → Plan → Today / Overdue | Due = today / Due < today |
 | My Day → Execute | My Day = true only. No Status filter, so Done tasks stay until Clear My Day |
