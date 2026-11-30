@@ -1,6 +1,6 @@
 # UB 3.0 behavior rules ("if you do X, Y happens")
 
-Confirmed on a stock UB 3.0 copy (Marketplace release 2026-02-11) on 2026-11-29: view filters read through the Notion connector, automations and buttons read in the Notion app. Automation **on/off states vary by install**, so check the Tasks ⚡ panel of the live workspace (or `context/workspace.md`) before relying on them.
+Confirmed on a stock UB 3.0 copy (Marketplace release 2026-02-11) on 2026-11-29: view filters read through the Notion connector, automations and buttons read in the Notion app. Automation definitions were read from their stored records; behavior seen working live in the blank copy (2026-11-29): Simple recurring (Due moves along the schedule, My Day kept, no copy) and Set Completion Dates. Clear Completion Dates did **not** fire on an API reopen. Automation **on/off states vary by install**, so check the Tasks ⚡ panel of the live workspace (or `context/workspace.md`) before relying on them.
 
 UB has no hidden "move" logic. Every effect is one of:
 1. a linked-view filter that re-evaluates;
@@ -45,7 +45,7 @@ Date filters test the **end** date of Due.
 | Recurring Tasks (Advanced) | Recurring (Source): Recur Interval ≥ 1 AND Due set | Status → Done: creates a **Done history copy** (Name, old Due, Completed = now, Project, Description "Canonical: " + link (replaces any description), My Day, Occurrences → original, People, Assignee, Labels, Priority, Smart List). The original gets Due := Next Due (computed at completion time from Due and today), Status := To Do, **My Day := unchecked**, Completed cleared. Its Work Sessions move to the copy |
 | Recurring Tasks (Simple) | Recurring (Source) | Status → Done: Due := next date, Status := To Do, Completed cleared. No copy. **My Day is not touched**, so the task stays in Execute until Clear My Day. **Run only one of Simple/Advanced**: with both on, Due moves two intervals per completion |
 | Set Completion Dates | Non-Recurring (Source): Recur Interval ≤ 0, OR empty, OR Due empty | Status → Done: Completed := now |
-| Clear Completion Dates | Complete | Status → To Do / Doing: Completed cleared |
+| Clear Completion Dates | Complete | Meant to clear Completed when Status goes back to To Do / Doing. **Live test 2026-11-29: a reopen through the API did not clear it.** The trigger is scoped to the Complete view, which the reopened page has already left. Expect stale Completed values on reopened tasks |
 | Task Done → End Active Session | all Tasks | Status → Done: End := now on the task's open Work Session |
 | Close All Sub-Tasks; Sync Parent/Sub-Item; Change Project → Remove Parent | all Tasks | Usually paused. Check before assuming |
 

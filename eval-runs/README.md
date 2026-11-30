@@ -29,3 +29,4 @@ Live 1 confirmed that marking a recurring task Done under Simple works as the sk
 - My Day stays on.
 - Completed stays empty.
 - No history copy is made.
+| Live 2 | Active vs Planned projects; Done → reopen (Completed); archive a project; /wrap-up | 27/27; all 4 matched Notion | **Rule corrected:** Clear Completion Dates did not clear Completed on an API reopen, so the skill now warns about stale Completed values |

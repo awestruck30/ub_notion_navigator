@@ -2,6 +2,7 @@
 
 Lessons from past runs that do not fit a pass/fail check. Add one dated line per lesson; prune when stale. Do not repeat `evals.md`.
 
+- 2026-11-29: Live tests in the blank copy found an automation that reads correctly but doesn't fire. Clear Completion Dates is scoped to the Complete view, and reopening through the API left Completed in place. Reading an automation's definition is not proof it fires. Test behavior live on throwaway [EVAL] pages before writing it into the rules.
 - 2026-11-29: Eval rounds 5-10 (24 scenarios). What failed and what fixed it:
   - Extra questions slipped in as "X or Y" choices, "tell me if…" and hedged guesses. Prohibitions didn't stick; the fix was a fixed reply ending (one change per action, a Needs Triage block of statements, then one question).
   - Templates with em dashes leaked into replies, so the dashes were removed from the templates.
