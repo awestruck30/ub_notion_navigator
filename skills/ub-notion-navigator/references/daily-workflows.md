@@ -147,6 +147,7 @@
 
 6. **CLEAR MY DAY — the critical step:**
    - For ALL remaining My Day tasks (done or not): set `My Day = false`
+   - Recurring tasks completed today under the Simple automation are back to To Do with a future Due and **still on My Day**. Clearing removes them too; don't report them as unfinished.
    - This replicates the "Clear My Day" button (its block ID is in `context/workspace.md`). The button asks "Clear all tasks from My Day?", then unchecks My Day on every task where it is checked
    - Per Frank: "You are supposed to come here every single day and add tasks to a **blank** Execute section. If you leave everything here, you sabotage the entire point."
 

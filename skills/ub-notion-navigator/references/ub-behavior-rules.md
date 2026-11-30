@@ -34,14 +34,22 @@ Date filters test the **end** date of Due.
 ## Tasks automations (Tasks source database)
 | Automation | Scope view | On trigger |
 |---|---|---|
-| Recurring Tasks (Advanced) | Recurring (Source): Recur Interval ≥ 1 AND Due set | Status → Done: creates a **Done history copy** (Name, old Due, Completed = now, Project, Description "Canonical: " + link, My Day, Occurrences → original, People, Assignee, Labels, Priority, Smart List). The original gets Due := Next Due (computed at completion time from Due and today), Status := To Do, **My Day := unchecked**, Completed cleared. Its Work Sessions move to the copy |
-| Recurring Tasks (Simple) | Recurring (Source) | Status → Done: Due := next date, Status := To Do, Completed cleared. No copy. **Run only one of Simple/Advanced** |
+| Recurring Tasks (Advanced) | Recurring (Source): Recur Interval ≥ 1 AND Due set | Status → Done: creates a **Done history copy** (Name, old Due, Completed = now, Project, Description "Canonical: " + link (replaces any description), My Day, Occurrences → original, People, Assignee, Labels, Priority, Smart List). The original gets Due := Next Due (computed at completion time from Due and today), Status := To Do, **My Day := unchecked**, Completed cleared. Its Work Sessions move to the copy |
+| Recurring Tasks (Simple) | Recurring (Source) | Status → Done: Due := next date, Status := To Do, Completed cleared. No copy. **My Day is not touched**, so the task stays in Execute until Clear My Day. **Run only one of Simple/Advanced**: with both on, Due moves two intervals per completion |
 | Set Completion Dates | Non-Recurring (Source): Recur Interval ≤ 0, OR empty, OR Due empty | Status → Done: Completed := now |
 | Clear Completion Dates | Complete | Status → To Do / Doing: Completed cleared |
 | Task Done → End Active Session | all Tasks | Status → Done: End := now on the task's open Work Session |
 | Close All Sub-Tasks; Sync Parent/Sub-Item; Change Project → Remove Parent | all Tasks | Usually paused. Check before assuming |
 
-Next Due is computed from Due **and today**. An overdue recurring task jumps to the next future date unless Enforce Schedule is ticked. Tags has "Create Ongoing Project for Areas" (usually paused). If turned on: when a tag's Type is Area **and** its Name is edited, it adds a Projects page (Project template) named "<Tag> Ongoing", Status Ongoing, Tag = that tag. Renaming an Area tag would create another Ongoing project each time. Projects and Notes have no automations.
+Next Due (formula v2.2.2) counts from **Due along Due's own schedule**, not from today:
+- **Done on time or early:** Due + interval.
+- **Done late (overdue by at least a day):** the first scheduled date after today. Missed dates are skipped, but the weekday or day of the month is kept. Example: weekly, due Mon 5th, done Wed 14th → Mon 19th.
+- **Enforce Schedule** ticked: steps one interval at a time from Due (→ Mon 12th).
+- **Days** only applies with Recur Unit Day(s) and Interval 1.
+- **Nth Weekday of Month** uses the Interval as N (1–5) and needs exactly one weekday ticked.
+- A Due range shifts as a range.
+
+Automations run a few seconds after the change. Sub-tasks never recur with their parent: Notion automations can't target the trigger page's sub-tasks. Tags has "Create Ongoing Project for Areas" (usually paused). If turned on: when a tag's Type is Area **and** its Name is edited, it adds a Projects page (Project template) named "<Tag> Ongoing", Status Ongoing, Tag = that tag. Renaming an Area tag would create another Ongoing project each time. Projects and Notes have no automations.
 
 ## Buttons
 - **Clear My Day** (My Day → Wrap Up): asks "Clear all tasks from My Day?", then sets My Day := unchecked on every task where it is checked. No Status filter.
@@ -72,14 +80,14 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 | Tag Type = Area | Shows on the Areas page. No Ongoing project is created unless that Tags automation is on |
 | Create a task inside a view | Filtered properties auto-fill (Project page → Project; Someday page → Smart List = Someday; Recurring page → Recur Interval = 1; Shopping → Shopping List). An API writer must set these itself |
 | Shopping List = true | It is a task. With no Project/Due/Smart List it also sits in both inboxes |
-| Use the "Recurring Task w/ History" template | Sets Recur Interval = 1 but no Due. It is not recurring (no automation, no Next Due) until Due is set. Its page lists past history copies |
+| Use the "Recurring Task w/ History" template | Sets Recur Interval = 1 but no Due. It is not recurring (no automation, no Next Due) until Due is set. Every task page already has a **History** tab (Occurrences contains this task AND Completed set), plus **Sub-Tasks** and **Time** tabs, so the template is optional |
 | Add a task on a project page | Project auto-fills. The project's task view also shows sub-tasks whose parent is in the project |
 
 ## Sync gotchas
 1. "Today" means three things: Due ≤ today (homepage), Due = today (Plan), My Day = true (Execute). A planner's "today" is My Day = true.
 2. Done does not leave My Day until Clear My Day runs.
 3. Recurring Done → original resets, and (Advanced) a new Done copy appears. Do not write old values back. Do not import the copy. Identify copies by Description starting "Canonical:" plus Occurrences → original (a copy can still carry a Recur Interval). Copies keep the task name at completion time.
-   An overdue recurring task completed late skips missed dates: the next Due is computed from today (confirmed in live data).
+   An overdue recurring task completed late skips missed dates but keeps its original weekday or day of the month (formula code + live data).
 4. Never write Completed.
 5. Snooze never expires.
 6. Planned / On Hold projects hide their tasks from Active Projects views.
@@ -89,3 +97,7 @@ Next Due is computed from Due **and today**. An overdue recurring task jumps to 
 10. Capture tools must target the Notes/Tasks **database**, not the dashboard page with the same name; saving to the page appends a sub-page instead of creating an entry.
 11. UB's own inbox views include Shopping List tasks. When reporting an inbox, list them on a separate "Shopping" line instead of mixing them into the count, and do not propose filing them.
 12. "Completed today" = Done tasks with Completed = today. A recurring task's completion lives on its history copy (the original is reset and has no Completed). Report the copy once, by name.
+13. **Mobile captures arrive bare.** The iOS share sheet sets only the title, URL and article body. YouTube-app shares set only the URL as the title. Shortcuts actions can't set properties. Leave these in the note inboxes rather than guessing a Type.
+14. **API-created pages skip view defaults.** Set Smart List, Recur Interval, Project etc. yourself. Never rely on a view's auto-fill.
+15. **Notion plans:** the template's own automations run on Free and can be switched on and off there. Creating or editing automations needs a paid plan. Dashboard views need Business.
+16. Tags "Tag Projects" counts only Status "Doing"/"Ongoing" (written into the formula, ignores the Localization Key). Books Progress uses the **latest** Reading Log entry, not the furthest page.

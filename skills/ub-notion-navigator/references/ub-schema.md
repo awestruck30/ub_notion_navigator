@@ -37,13 +37,18 @@ Confirmed from a stock UB 3.0 copy through the Notion connector on 2026-11-29. D
 | Shopping List | checkbox | Recipes → Shopping |
 | Sessions | relation | Work Sessions |
 | Assignee | person | |
-Read-only: Next Due, Smart List (Formula), Project Active, Project Area, Meta Labels, Time Tracked, Created, Edited. **There is no Area property on Tasks.**
+| Description | text | Advanced recurring overwrites it on history copies ("Canonical: …") |
+| Start / End | button | time-tracking buttons; Start ends all of *your* open sessions first |
+
+Read-only: Next Due, Smart List (Formula), Project Active, Project Area, Meta Labels, Time Tracked, Created, Created By, Edited, Edited By. **There is no Area property on Tasks.**
+
+Page layout: pinned **Status, Project, Due, My Day**. Tabs: Content, Sub-Tasks, **History**, Time. Side panel groups: Recurring Task Properties, Prioritization, Time Tracking, General, Helper.
 
 ## Projects
-Name (title); Status (status: Planned default, On Hold, Doing, Ongoing, Done); Target Deadline, Completed (date); Archived (checkbox); Tag (relation, limit 1, the Area); Goal (relation, limit 1); Tasks, Notes, People, Pulled Notes, Pulled Tags (relations). Templates: Project (default), Research Project. Progress = Done tasks / all tasks.
+Name (title); Status (status: Planned default, On Hold, Doing, Ongoing, Done); Target Deadline, Completed (date); Archived (checkbox); Tag (relation, limit 1, the Area); Goal (relation, limit 1); Tasks, Notes, People, Pulled Notes, Pulled Tags (relations). Also Review Notes (text), Pulled Tags / Pulled Notes ("pull" existing tags and notes into a research project). Templates: Project (default), Research Project. Progress = Done tasks / all tasks. Pinned: Status, Target Deadline, Progress, Tag. Tag is limited to one page on purpose (one PARA area).
 
 ## Notes
-Name; Type (select: Journal, Meeting, Web Clip, Lecture, Reference, Book, Idea, Plan, Recipe, Voice Note, Daily); Tag (relation, multi); Project (relation, multi); People; Tasks; Books; Note Date (date, set it on Journal and Meeting); Review Date; Favorite, Archived (checkbox); URL (url). Templates: Journal: [Date], Week Journal: [Date], Meeting: [Date], Note with Tasks.
+Name; Type (select: Journal, Meeting, Web Clip, Lecture, Reference, Book, Idea, Plan, Recipe, Voice Note, Daily); Tag (relation, multi); Project (relation, multi); People; Tasks; Books; Note Date (date, set it on Journal and Meeting); Review Date; Favorite, Archived (checkbox); URL (url). Also Image (file), Duration (Seconds) (number, voice notes), AI Cost (number), Pulls (relation to Projects). Templates: Journal: [Date], Week Journal: [Date], Meeting: [Date], Note with Tasks. Pinned: Tag, URL, Favorite, Type. Tabs: Content, Tasks (tasks whose Notes contains this note).
 
 ## Tags (the PARA layer)
 Name; Type (status: Area, Resource default, Entity); Parent Tag / Sub-Tags; Notes, Projects, Goals, People, Pulls (relations); Favorite, Archived. Templates: Area, Resource, Entity. **Applying a template sets Type** (Area template → Type Area), but **setting Type never applies the template**: a tag made through the API with Type = Area has an empty body until the Area template is applied. The Area template body holds Projects & Tasks, Notes, Web Clips, Goals and People views.
@@ -52,7 +57,12 @@ Name; Type (status: Area, Resource default, Entity); Parent Tag / Sub-Tags; Note
 Goals: Status (status: Dream default, Active, Achieved); Tag; Projects; Milestones; Goal Set, Target Deadline, Achieved (dates, manual); Archived. Milestones: Goal, Target Deadline, Date Completed (filled = done).
 
 ## People
-Title property is **Full Name**. Surname; Title, Company, Location (text); Email; Phone; Birthday, Check-In, Last Check-In (dates); Relationship (multi_select); Pipeline Status (status); Tags, Projects, Tasks, Notes (relations). No Archived flag.
+Title property is **Full Name**. Surname; Title, Company, Location (text); Email; Phone; Birthday, Check-In, Last Check-In (dates); Relationship (multi_select: Family, Friend, Colleague, Client, Customer, Business Partner, Vendor, Senpai, Teacher); Interests (multi_select); Website, LinkedIn, Twitter/X, Instagram (url); Pipeline Status (status: Prospect default, Contacted, Negotiating, Closed, Rejected); Tags, Projects, Tasks, Notes (relations). No Archived flag.
 
 ## Work Sessions
 Name; Tasks (relation, limit 1); Start, End (datetime); Team Member (person); End Session (button).
+
+## Books, Reading Log, Recipes (optional modules)
+Books: **Title** (title), Author (text), Status (status: Want to Read default, Reading, On Hold, Read; manual), Rating (select ⭐️–⭐️⭐️⭐️⭐️⭐️), Read Next (checkbox), Date Started / Date Finished, Pages, ISBN-13, Publish Year, Owned Formats, Shelf, Genres, Logs, Notes, Image, Description, Log Button (creates a Reading Log entry dated today). Reading Log: Name, Book, Log Date, Start Page, End Page, Details. Recipes: Name, URL, Chef Name, Servings, Prep Time, Cook Time, Meal Time, Tags, Favorite, Inbox (ticked = only in Recipe Inbox).
+
+Database IDs: match by ID, never by title. Some source databases keep development titles in the API (e.g. Tags = "Areas/Resources [DEV-18]").

@@ -2,6 +2,7 @@
 
 Lessons from past runs that do not fit a pass/fail check. Add one dated line per lesson; prune when stale. Do not repeat `evals.md`.
 
+- 2026-11-29: Formula code, stored automation actions and page layouts can be read in the Notion web app through its internal record API (read-only), even though the connector can't fetch formula code. This corrected "Next Due counts from today" to "counts along Due's schedule, skipping missed dates", and showed that Simple recurring leaves My Day ticked.
 - 2026-11-29: Eval loop (5 offline scenarios, clean-context grader). Round 1: 48/50 (MIT order rule was self-contradictory; one action had no priority). Round 2: 49/50 (a `does_not_equal` select filter silently drops empty values). Round 3: all pass. Fixes are now in SKILL.md, evals.md and ub-schema.md.
 
 - 2026-11-29: Two UB copies gave opposite Recurring automation states (test copy: Simple on; main copy: Advanced on). Page titles both start "Ultimate Brain for Notion" and get cut off in the breadcrumb. Before reading settings in the app, confirm the copy (home icon colour, full title, or a page ID from context) and record which copy each reading came from.
