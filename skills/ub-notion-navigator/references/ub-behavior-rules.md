@@ -25,6 +25,8 @@ View filters exist only in the UI. An API reader must re-apply them.
 | Priority View | not Done AND Smart List ≠ Someday, grouped by Priority, parents only. The only view where Priority matters |
 | Review Queue → Next 7 Days | Review Date within the next week **or already past** (overdue reviews stay until the date changes) |
 | My Year | Goals / Projects whose Target Deadline is in the current quarter / year (This Quarter / This Year formulas). No deadline means never shown |
+| GTD lists (Process) | Sub-tasks follow their **parent's** list (a sub-task of a Do Next parent shows in Do Next unless Delegated). Delegated sorts by Wait Date. Snoozed = Due empty AND Snooze set; Deferred → This Week = Snooze within 7 days, past included |
+| Archive page | Archived Notes, Projects, Tags, Goals; "Completed Tasks" = Done tasks (Tasks and People have no Archived flag) |
 | My Week → Clear & Reset | Task Inbox, Overdue, Note Inbox, Clip Inbox, Projects, Tags (new tags get the Area template), Goals not achieved |
 | Do Next / Delegated / Someday (Process) | Smart List = value AND Due empty (Someday also needs Snooze empty) |
 | Snoozed | Snooze set AND Due empty. Never expires by itself |
@@ -113,3 +115,5 @@ Automations run a few seconds after the change. Sub-tasks never recur with their
 20. Under Advanced recurring the history copy keeps the task's My Day **on purpose**: Execute shows the Done copy while the reset original drops off My Day.
 21. **Three "Notes" definitions.** The Notes page's Notes tab excludes Journal/Meeting/Daily/Web Clip (Book and Recipe are included). The Note Inbox page's Notes tab also excludes web clips. All Notes → "Notes" excludes only web clips. The Notes page's Inbox tab mixes notes and clips. Name which one you mean.
 22. **Archiving a project does not hide its notes.** The template's view description says it does, but no view filters on Project Archived. Archive notes yourself if needed.
+23. **Dashboard sub-pages are separate copies.** My Day (Plan/Execute/Wrap Up), My Week (Clear & Reset/Reflect/Plan the Week) and Process (Intake, Do Next…) each hold their own view records, not shared with the parent page, so edits don't carry over. Known differences and bugs in the blank template: Execute sub-page "P/I" grouped by Location; Plan sub-page "Today" lacks the My Day checkbox; Do Next sub-page "By Location" grouped by Energy; Recipe Book "Inbox" tab has no Inbox filter. When describing a view, name the page it is on.
+24. **The Shopping page's clear button probably does nothing.** It filters on the deleted Contexts property ("Shopping" context + Done). Done shopping items keep Shopping List ticked; untick them yourself. (Not tested.)
